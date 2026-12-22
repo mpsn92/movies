@@ -29,7 +29,10 @@ const movieSchema = new mongoose.Schema(
     poster: {
       type: String,
       trim: true,
-      match: [/^https?:\/\/\S+$/i, "La URL del cartell ha de començar per http o https"],
+      match: [
+        /^https?:\/\/\S+$/i,
+        "La URL del cartell ha de començar per http o https",
+      ],
     },
     genre: {
       type: [{ type: String, trim: true }],
@@ -40,6 +43,10 @@ const movieSchema = new mongoose.Schema(
       min: [0, "La puntuació mínima és 0"],
       max: [10, "La puntuació màxima és 10"],
       default: 5,
+    },
+    favorite: {
+      type: Boolean,
+      default: false,
     },
   },
   // Mongoose manté aquestes dates; el client no les pot aportar amb movieData().

@@ -35,3 +35,21 @@ nav {
   color: #a40000;
   font-weight: 700;
 }
+.favorite-btn {
+  background: none;
+  border: none;
+  padding: 0 0.25rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #999; /* gris cuando no es favorita */
+}
+
+.favorite-btn.is-favorite {
+  color: #f2b705; /* dorado cuando es favorita */
+}
+
+/* Opcional: resaltar la tarjeta de las favoritas */
+article.is-favorite {
+  border-color: #f2b705;
+}
