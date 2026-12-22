@@ -11,8 +11,18 @@
     <header>
       <nav aria-label="Navegació principal">
         <a href="/movies">Pel·lícules</a>
-        <a href="/movies/new">Afegir pel·lícula</a>
-        <a href="/api/movies">API JSON</a>
+        {% if user and (user.role == 'editor' or user.role == 'admin') %}
+          <a href="/movies/new">Afegir pel·lícula</a>
+        {% endif %}
+        {% if user %}
+          <span>{{ user.username }} ({{ user.role }})</span>
+          <form action="/auth/logout" method="post" class="inline-form">
+            <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+            <button type="submit">Tancar sessió</button>
+          </form>
+        {% else %}
+          <a href="/auth/login">Iniciar sessió</a>
+        {% endif %}
       </nav>
     </header>
     <main>

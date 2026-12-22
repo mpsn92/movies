@@ -1,0 +1,14 @@
+{% extends "base.njk" %}
+
+{% block title %}Iniciar sessió{% endblock %}
+
+{% block content %}
+  <h1>Iniciar sessió</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form action="/auth/login" method="post">
+    <input type="hidden" name="_csrf" value="{{ loginCsrfToken }}">
+    <p><label for="username">Usuari</label><input id="username" name="username" required></p>
+    <p><label for="password">Contrasenya</label><input id="password" name="password" type="password" required></p>
+    <button type="submit">Entrar</button>
+  </form>
+{% endblock %}

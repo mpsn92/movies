@@ -13,5 +13,20 @@
     <dd>{% if movie.genre.length %}{{ movie.genre | join(', ') }}{% else %}Sense indicar{% endif %}</dd>
     <dt>Puntuació</dt><dd>{{ movie.rate }}</dd>
   </dl>
-  <p><a href="/movies/{{ movie._id }}/edit">Editar</a></p>
+
+  {# Accions sobre la pel·lícula: editar i alternar favorit. #}
+  <div class="actions">
+    <a href="/movies/{{ movie._id }}/edit">Editar</a>
+
+    {# Favorit: modificació de dades → formulari POST, mai un enllaç GET. #}
+    <form action="/movies/{{ movie._id }}/favorite" method="post" class="inline-form">
+      <button
+        type="submit"
+        class="favorite-btn{{ ' is-favorite' if movie.favorite }}"
+        aria-pressed="{{ 'true' if movie.favorite else 'false' }}"
+        aria-label="{{ 'Traure de favorits' if movie.favorite else 'Afegir a favorits' }}"
+        title="{{ 'Traure de favorits' if movie.favorite else 'Afegir a favorits' }}"
+      >{{ '★' if movie.favorite else '☆' }}</button>
+    </form>
+  </div>
 {% endblock %}

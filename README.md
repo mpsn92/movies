@@ -1,5 +1,7 @@
 # **Inici projecte:**
 
+![1795632183713](image/README/1795632183713.png)
+
 ## **Crea la carpeta del proyecto y accede a ella**.
 
 ```

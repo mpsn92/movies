@@ -157,7 +157,24 @@ exports.removeApi = async (req, res, next) => {
     return next(error);
   }
 };
+//MARCAR I DESMARCAR FAVORITS (API)
+exports.toggleFavoriteApi = async (req, res, next) => {
+  try {
+    const movie = await Movie.findById(req.params.id);
 
+    if (!movie) {
+      return res.status(404).json({ error: "Pel·lícula no trobada" });
+    }
+
+    // Invertim el valor actual i desem. save() torna a validar el document.
+    movie.favorite = !movie.favorite;
+    await movie.save();
+
+    return res.json(movie);
+  } catch (error) {
+    return next(error);
+  }
+};
 //WEB
 
 //Escolta la web
@@ -314,6 +331,28 @@ exports.removeWeb = async (req, res, next) => {
 
     // Després d'esborrar, ja no hi ha detall que mostrar: tornem al llistat.
     return res.redirect("/movies");
+  } catch (error) {
+    return next(error);
+  }
+};
+//MARCAR I DESMARCAR FAVORITS (WEB)
+exports.toggleFavoriteWeb = async (req, res, next) => {
+  try {
+    const movie = await Movie.findById(req.params.id);
+
+    if (!movie) {
+      return res.status(404).render("error", {
+        title: "Pel·lícula no trobada",
+        message: "No existix cap pel·lícula amb aquest identificador.",
+      });
+    }
+
+    movie.favorite = !movie.favorite;
+    await movie.save();
+
+    // Tornem a la pàgina des de la qual s'ha enviat el formulari
+    // (el llistat, el detall, o el llistat filtrat per gènere).
+    return res.redirect(req.get("Referer") || "/movies");
   } catch (error) {
     return next(error);
   }
